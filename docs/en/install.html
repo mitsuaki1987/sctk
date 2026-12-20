@@ -37,44 +37,49 @@ The prerequisite of SCTK is the same as that of the original Quantum ESPRESSO.
 <h2>Installation procedure</h2>
 
 <ol>
-
   <li>
 Clone the source code of Quantum ESPRESSO and SCTK as follows:
-
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
-$ git clone https://gitlab.com/QEF/q-e.git -b master
+$ git clone https://gitlab.com/QEF/q-e.git
 $ cd q-e
+    </code></pre>
+  </li>
+  <li>Checkout the appropriate commit of Quantum ESPRESSO and clone SCTK (main or develop) as follows:
+    <ul>
+      <li>For <b>main</b> branch:
+        <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
+$ git checkout ee7f72e8f5d7e1a8a68c0ec76bc0d97b64226c26
 $ git clone https://github.com/mitsuaki1987/sctk.git -b main SCTK
+        </code></pre>
+      </li>
+      <li>For <b>develop</b> branch:
+        <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
+$ git checkout 2fdb9a2446c4a8784738c13bc318f45560e65dbb
+$ git clone https://github.com/mitsuaki1987/sctk.git -b develop SCTK
+        </code></pre>
+      </li>
+    </ul>
+  </li>
+  <li>Patch the source code of Quantum ESPRESSO with the patch file <code>SCTK/patch.diff</code>.
+    <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
 $ patch -p1 < SCTK/patch.diff
     </code></pre>
-
-   To try the developing version (develop branch), see
-<a href="https://github.com/mitsuaki1987/sctk/blob/develop/readme.md" target="_blank">https://github.com/mitsuaki1987/sctk/blob/develop/readme.md</a>.
-      </li>
-  <li>
-Configure the environment with the script <code>configure</code>
-as the same as the original Quantum ESPRESSO.
-
+  </li>
+  <li>Configure the environment with the script <code>configure</code> as the same as the original Quantum ESPRESSO.
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
 $ ./configure
     </code></pre>
-      </li>
-
-  <li>
-Make
-
+  </li>
+  <li>Make
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
 $ make pw ph pp sctk
     </code></pre>
-
-   The executable file is <code>sctk.x</code>.
-   Sometimes, we need to run <code>make</code> again because of incomplete compilation of SCTK.
-
+    The executable file is <code>sctk.x</code>.
+    Sometimes, we need to run <code>make</code> again because of incomplete compilation of SCTK.
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
 $ make sctk
     </code></pre>
-      </li>
+  </li>
 </ol>
-
   </body>
 </html>

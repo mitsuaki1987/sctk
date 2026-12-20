@@ -37,44 +37,48 @@ window.addEventListener('DOMContentLoaded', function() {
 <h2>インストール手順</h2>
 
 <ol>
-
-  <li>
-以下のようにして、Quantum ESPRESSO を展開した中でSCTKのリポジトリをクローンする。
-
-    <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code></code>
-$ git clone https://gitlab.com/QEF/q-e.git -b master
+  <li>以下のようにして、Quantum ESPRESSO を展開した中でSCTKのリポジトリをクローンする。
+    <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
+$ git clone https://gitlab.com/QEF/q-e.git
 $ cd q-e
+    </code></pre>
+  </li>
+  <li>適切なコミットのQuantum ESPRESSOをチェックアウトし、SCTKをクローンする（mainブランチまたはdevelopブランチ）:
+    <ul>
+      <li><b>main</b>ブランチの場合:
+        <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
+$ git checkout ee7f72e8f5d7e1a8a68c0ec76bc0d97b64226c26
 $ git clone https://github.com/mitsuaki1987/sctk.git -b main SCTK
+        </code></pre>
+      </li>
+      <li><b>develop</b>ブランチの場合:
+        <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
+$ git checkout 2fdb9a2446c4a8784738c13bc318f45560e65dbb
+$ git clone https://github.com/mitsuaki1987/sctk.git -b develop SCTK
+        </code></pre>
+      </li>
+    </ul>
+  </li>
+  <li>Quantum ESPRESSOのソースコードにパッチファイル<code>SCTK/patch.diff</code>を適用する。
+    <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code>
 $ patch -p1 < SCTK/patch.diff
     </code></pre>
-
-   開発版(developブランチ)を試す場合については
-<a href="https://github.com/mitsuaki1987/sctk/blob/develop/readme.md" target="_blank">https://github.com/mitsuaki1987/sctk/blob/develop/readme.md</a>
-を参照
-      </li>
-  <li>
-オリジナルの Quantum ESPRESSO の場合と同様に <code>configure</code> で環境設定をする。
-               
+  </li>
+  <li>オリジナルの Quantum ESPRESSO の場合と同様に <code>configure</code> で環境設定をする。         
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code></code>
 $ ./configure
     </code></pre>
-      </li>
-
-  <li>
-メイク
-
+  </li>
+  <li>メイク
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code></code>
 $ make pw ph pp sctk
     </code></pre>
-     
-   実行ファイル名は <code>sctk.x</code> である。
-   コンパイルが不完全に終わることがあり、その場合は再度 <code>make</code> を実行する。
-
+    実行ファイル名は <code>sctk.x</code> である。
+    コンパイルが不完全に終わることがあり、その場合は再度 <code>make</code> を実行する。
     <pre style="border: 1px solid #000000;background-color: #ffffff;padding-left: 10px;"><code></code>
 $ make sctk
     </code></pre>
-      </li>
+  </li>
 </ol>
-
   </body>
 </html>
